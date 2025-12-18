@@ -1,0 +1,94 @@
+{
+    "users": [
+        {
+            "id": "U01",
+            "username": "nisa",
+            "password": "123",
+            "role": "siswa",
+            "saldo": 85000,
+            "limit_harian": 20000
+        },
+        {
+            "id": "U02",
+            "username": "sinta",
+            "password": "123",
+            "role": "kasir"
+        },
+        {
+            "id": "U03",
+            "username": "dina",
+            "password": "123",
+            "role": "admin"
+        },
+        {
+            "id": "U04",
+            "username": "lusi",
+            "password": "123",
+            "role": "orangtua",
+            "anak_id": "U01"
+        }
+    ],
+    "menu": [
+        {
+            "id": "M01",
+            "nama": "Nasi Goreng Spesial",
+            "harga": 15000,
+            "stok": 20
+        },
+        {
+            "id": "M02",
+            "nama": "Mie Ayam Bakso",
+            "harga": 12000,
+            "stok": 15
+        },
+        {
+            "id": "M03",
+            "nama": "Es Teh Manis",
+            "harga": 5000,
+            "stok": 50
+        },
+        {
+            "id": "M04",
+            "nama": "Es Jeruk",
+            "harga": 8000,
+            "stok": 15
+        },
+        {
+            "id": "M05",
+            "nama": "Roti Bakar",
+            "harga": 5000,
+            "stok": 20
+        },
+        {
+            "id": "M06",
+            "nama": "Mie Goreng",
+            "harga": 10000,
+            "stok": 15
+        }
+    ],
+    "orders": [
+        {
+            "id": "ORD-1766046072",
+            "user_id": "U01",
+            "items": [
+                {
+                    "id": "M01",
+                    "nama": "Nasi Goreng Spesial",
+                    "qty": 1
+                }
+            ],
+            "total": 15000,
+            "status": "Lunas",
+            "waktu": "2025-12-18 15:21"
+        }
+    ],
+    "notifications": [
+        {
+            "id": "NOTIF-1766046089",
+            "user_id": "U01",
+            "pesan": "Nisa membeli Nasi Goreng Spesial",
+            "total": 15000,
+            "waktu": "15:21"
+        }
+    ]
+}

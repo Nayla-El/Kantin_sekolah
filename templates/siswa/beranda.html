@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-purple-900 text-white p-8 rounded-3xl shadow-2xl border-b-8 border-purple-700">
+            <p class="text-purple-300 text-sm font-bold uppercase tracking-wider">Saldo Digital</p>
+            <h2 class="text-5xl font-black mt-2">Rp{{ session['user']['saldo'] }}</h2>
+            <p class="mt-4 text-xs opacity-50 font-mono">ID SISWA: {{ session['user']['id'] }} | NISA</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl shadow-xl border border-purple-100 flex flex-col justify-center">
+            <p class="text-gray-500 text-sm font-bold uppercase tracking-wider mb-2">Batas Belanja Hari Ini</p>
+            <div class="w-full bg-purple-50 rounded-full h-4 overflow-hidden border border-purple-100">
+                <div class="bg-gradient-to-r from-purple-500 to-purple-900 h-full rounded-full" style="width: 40%"></div>
+            </div>
+            <p class="text-purple-900 font-bold mt-2">Rp{{ session['user']['limit_harian'] }}</p>
+        </div>
+    </div>
+
+    <div>
+        <h3 class="text-3xl font-black text-purple-900 mb-8 flex items-center gap-2">
+            <span>😋</span> Menu Kantin Terupdate
+        </h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for item in menu %}
+            <div class="bg-white rounded-3xl shadow-lg border border-purple-50 overflow-hidden hover:shadow-2xl transition duration-300 group">
+                <div class="h-44 bg-purple-50 flex items-center justify-center text-6xl group-hover:scale-110 transition duration-500">
+                    {% if 'Nasi' in item.nama %} 🍛 
+                    {% elif 'Mie' in item.nama %} 🍜 
+                    {% elif 'Es' in item.nama %} 🥤 
+                    {% elif 'Roti' in item.nama %} 🥪 
+                    {% else %} 🍽️ {% endif %}
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="font-extrabold text-gray-800 text-xl">{{ item.nama }}</h4>
+                        <span class="text-[10px] bg-purple-100 text-purple-700 px-3 py-1 rounded-full font-black">STOK: {{ item.stok }}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <p class="text-purple-900 font-black text-2xl">Rp{{ item.harga }}</p>
+                        <a href="/siswa/pesan/{{ item.id }}" 
+                           class="bg-purple-900 text-white px-6 py-3 rounded-2xl font-bold hover:bg-purple-800 active:scale-90 transition shadow-lg">
+                            Pesan
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

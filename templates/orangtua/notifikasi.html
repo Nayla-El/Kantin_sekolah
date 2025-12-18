@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8">
+    <div class="bg-white p-6 rounded-3xl shadow-xl border border-purple-100 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 bg-purple-900 rounded-full flex items-center justify-center text-3xl shadow-lg">
+                👧
+            </div>
+            <div>
+                <h2 class="text-2xl font-black text-purple-900">Pantauan Anak: Nisa</h2>
+                <p class="text-sm text-gray-500 font-medium italic">Siswa Kelas 10 - ID: U01</p>
+            </div>
+        </div>
+        <div class="text-right">
+            <p class="text-xs text-purple-400 font-bold uppercase tracking-widest mb-1">Sisa Saldo Nisa</p>
+            <span class="text-3xl font-black text-purple-900">Rp100.000</span>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-purple-50">
+        <div class="bg-purple-900 p-5 flex justify-between items-center">
+            <h3 class="text-white font-bold flex items-center gap-2">
+                <span class="text-xl">🔔</span> Notifikasi Belanja Terbaru
+            </h3>
+            <span class="bg-purple-700 text-purple-100 text-[10px] px-3 py-1 rounded-full font-bold uppercase">
+                Terupdate Hari Ini
+            </span>
+        </div>
+
+        <div class="p-4 space-y-4">
+            {% if notifications %}
+                {% for n in notifications %}
+                <div class="flex items-center gap-4 p-4 rounded-2xl hover:bg-purple-50 transition border-b border-purple-50 last:border-0 group">
+                    <div class="w-12 h-12 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                        ✅
+                    </div>
+                    
+                    <div class="flex-grow">
+                        <p class="text-gray-800 font-bold text-sm">{{ n.pesan }}</p>
+                        <p class="text-[11px] text-gray-400 font-medium">{{ n.waktu }}</p>
+                    </div>
+
+                    <div class="text-right">
+                        <span class="block text-purple-900 font-black text-sm">- Rp{{ n.total }}</span>
+                        <span class="text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">LUNAS</span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="py-16 text-center">
+                    <div class="text-6xl mb-4 opacity-20">📭</div>
+                    <p class="text-gray-400 font-medium italic">Belum ada aktivitas belanja dari Nisa hari ini.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="bg-purple-50 p-6 rounded-3xl border-2 border-dashed border-purple-200">
+        <div class="flex items-start gap-4">
+            <div class="text-2xl">⚙️</div>
+            <div>
+                <h4 class="font-bold text-purple-900">Kontrol Orang Tua</h4>
+                <p class="text-xs text-purple-600 leading-relaxed mt-1">
+                    Anda telah mengatur <strong>Limit Harian Rp20.000</strong> untuk Nisa. 
+                    Nisa tidak akan bisa melakukan transaksi jika total belanja hariannya melebihi angka tersebut.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
